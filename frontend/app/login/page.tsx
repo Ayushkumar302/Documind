@@ -36,7 +36,7 @@ export default function LoginPage() {
       } else {
         await login(email, password); // stores the token on success
       }
-      router.replace("/");
+      window.location.replace("/");
     } catch (err) {
       // 403 from login = right password, but the email isn't confirmed yet.
       if (err instanceof ApiError && err.status === 403) setEmailStep("unverified");
