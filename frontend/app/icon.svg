@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="8" fill="#0b0f14"/>
+  <!-- Same mark as components/logo.tsx, scaled up so it stays readable at 16px in a browser tab -->
+  <g transform="translate(16 16.5) scale(1.22) translate(-16.25 -16.5)">
+    <path d="M10 6.5h9.5L25 12v9a2.5 2.5 0 0 1-2.5 2.5H15l-4.5 4v-4H10A2.5 2.5 0 0 1 7.5 21V9A2.5 2.5 0 0 1 10 6.5Z" fill="#e8f3f8"/>
+    <path d="M19.5 6.5 25 12h-3.5a2 2 0 0 1-2-2Z" fill="#a6d8ec"/>
+    <rect x="11" y="17" width="10" height="1.7" rx="0.85" fill="#0b0f14" opacity="0.75"/>
+    <rect x="11" y="20" width="6.5" height="1.7" rx="0.85" fill="#0b0f14" opacity="0.75"/>
+    <path d="M11 5.5h4.2v8.3l-2.1-1.7-2.1 1.7Z" fill="#ff8f3f"/>
+  </g>
+</svg>

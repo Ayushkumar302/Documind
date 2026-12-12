@@ -1,0 +1,384 @@
+{
+  "document": "2_AI_Engineering_Notes.pdf",
+  "questions": [
+    {
+      "id": 1,
+      "question": "In the AI engineer 'day in the life' example, how much did accuracy on the eval set go up after the metadata filter fix?",
+      "expected_answer": "Re-running the 50-question eval set showed accuracy going from 82% to 88%.",
+      "expected_pages": [
+        7
+      ],
+      "type": "fact"
+    },
+    {
+      "id": 2,
+      "question": "Why does Python need a virtual environment when Node projects just use node_modules?",
+      "expected_answer": "Python's pip installs packages globally by default, so projects needing different versions (e.g. pydantic 1.x vs 2.x) would clash; a venv (.venv) gives each project its own isolated install.",
+      "expected_pages": [
+        11
+      ],
+      "type": "explain"
+    },
+    {
+      "id": 3,
+      "question": "What HTTP status code does FastAPI send back when the request body doesn't match the Pydantic model?",
+      "expected_answer": "FastAPI returns a 422 response with the validation error details, and the handler function is never called.",
+      "expected_pages": [
+        46,
+        47
+      ],
+      "type": "exact_term"
+    },
+    {
+      "id": 4,
+      "question": "Roughly how many English characters does one token correspond to?",
+      "expected_answer": "About 4 English characters, which is roughly 0.75 words per token.",
+      "expected_pages": [
+        59,
+        71,
+        229
+      ],
+      "type": "fact"
+    },
+    {
+      "id": 5,
+      "question": "If I set temperature to 0, will the model always give the exact same answer, and will it be more accurate?",
+      "expected_answer": "No. Temperature 0 makes output mostly repeatable ('deterministic-ish'), not perfectly identical, and it makes the model more consistent, not more truthful; a wrong answer is just consistently wrong.",
+      "expected_pages": [
+        64,
+        65
+      ],
+      "type": "explain"
+    },
+    {
+      "id": 6,
+      "question": "What finish_reason value tells me the response was cut off because it hit max_tokens?",
+      "expected_answer": "finish_reason is \"length\" (instead of \"stop\") when the max_tokens cap is hit; check for it when JSON parsing fails.",
+      "expected_pages": [
+        65,
+        74
+      ],
+      "type": "exact_term"
+    },
+    {
+      "id": 7,
+      "question": "What is the OpenAI Python SDK's default request timeout, and how many retries does it do on its own?",
+      "expected_answer": "The SDK's default timeout is 10 minutes (far too long for user-facing requests), and it retries temporary errors 2 times by default (tunable with max_retries).",
+      "expected_pages": [
+        83,
+        85
+      ],
+      "type": "fact"
+    },
+    {
+      "id": 8,
+      "question": "Should I retry an LLM API call that failed with a 400 or 401 error?",
+      "expected_answer": "No. Only transient errors (429 rate limits, timeouts, connection errors, 5xx) should be retried with backoff; a 400 bad request or 401 bad key will fail the same way every time.",
+      "expected_pages": [
+        84,
+        85,
+        192
+      ],
+      "type": "explain"
+    },
+    {
+      "id": 9,
+      "question": "What are the six parts of the prompt template recommended in the notes?",
+      "expected_answer": "Role, Task, Context, Rules, Format and Examples.",
+      "expected_pages": [
+        88,
+        97
+      ],
+      "type": "fact"
+    },
+    {
+      "id": 10,
+      "question": "What's the difference between direct and indirect prompt injection, and which one is more dangerous?",
+      "expected_answer": "Direct injection is typed by the user; indirect injection is hidden in content the model reads later (a web page, uploaded PDF, email or retrieved chunk). Indirect is more dangerous because the victim did nothing wrong and nobody sees the hidden text.",
+      "expected_pages": [
+        95
+      ],
+      "type": "explain"
+    },
+    {
+      "id": 11,
+      "question": "What does JSON mode actually guarantee compared with strict schema (structured outputs) mode?",
+      "expected_answer": "JSON mode only guarantees syntactically valid JSON, not your keys or types; strict schema mode guarantees JSON matching your schema (keys, types, enums). You should still validate in both cases.",
+      "expected_pages": [
+        99
+      ],
+      "type": "explain"
+    },
+    {
+      "id": 12,
+      "question": "When the model makes a tool call, does it run the function itself?",
+      "expected_answer": "No. The model only writes JSON saying which function it wants and with what arguments; your code validates the arguments, runs the function and sends the result back.",
+      "expected_pages": [
+        108
+      ],
+      "type": "explain"
+    },
+    {
+      "id": 13,
+      "question": "Which tool_choice setting forces the model to call some tool rather than answer in text?",
+      "expected_answer": "tool_choice \"required\" forces the model to call a tool (\"auto\" is the default where the model decides, \"none\" means text only).",
+      "expected_pages": [
+        116
+      ],
+      "type": "fact"
+    },
+    {
+      "id": 14,
+      "question": "Why do I have to use the same embedding model for my documents and for user queries?",
+      "expected_answer": "Each embedding model has its own private 'map of meaning', so vectors from different models are not comparable; the model that embedded the documents must embed every query, and changing models means re-embedding everything.",
+      "expected_pages": [
+        124
+      ],
+      "type": "explain"
+    },
+    {
+      "id": 15,
+      "question": "What does pgvector's <=> operator return, and which direction should I sort by it?",
+      "expected_answer": "<=> returns cosine distance (1 - cosine similarity), so smaller means closer and you ORDER BY it ascending.",
+      "expected_pages": [
+        122,
+        132
+      ],
+      "type": "fact"
+    },
+    {
+      "id": 16,
+      "question": "What does HNSW stand for, and does it return exact nearest neighbours?",
+      "expected_answer": "Hierarchical Navigable Small World; it is an approximate multi-layer graph index that is much faster but can occasionally miss a true nearest neighbour (high but not 100% recall).",
+      "expected_pages": [
+        132,
+        233
+      ],
+      "type": "fact"
+    },
+    {
+      "id": 17,
+      "question": "What is the default value of hnsw.ef_search in pgvector, and what happens if I raise it?",
+      "expected_answer": "hnsw.ef_search defaults to 40; raising it (e.g. SET hnsw.ef_search = 100) keeps more candidates, giving better recall but slower queries.",
+      "expected_pages": [
+        133
+      ],
+      "type": "exact_term"
+    },
+    {
+      "id": 18,
+      "question": "What chunk size and overlap should I start with when chunking documents for RAG?",
+      "expected_answer": "The standard range is 300 to 800 tokens per chunk with 10 to 20% overlap; start around 500 tokens and tune with your evaluation set.",
+      "expected_pages": [
+        139
+      ],
+      "type": "fact"
+    },
+    {
+      "id": 19,
+      "question": "In Reciprocal Rank Fusion, what score does each list give a result?",
+      "expected_answer": "Each list gives a result 1 / (60 + rank) (k = 60) and the scores are added; RRF uses only ranks, not raw scores.",
+      "expected_pages": [
+        151,
+        234
+      ],
+      "type": "fact"
+    },
+    {
+      "id": 20,
+      "question": "Why does vector search struggle with things like invoice numbers or error codes, and what fixes it?",
+      "expected_answer": "Embeddings capture meaning but are weak at exact tokens like INV-20431 or E1042, so their vectors land close to every similar id; hybrid search adds keyword (BM25 / full-text) search that matches the exact string.",
+      "expected_pages": [
+        151,
+        234
+      ],
+      "type": "explain"
+    },
+    {
+      "id": 21,
+      "question": "How does HyDE improve retrieval?",
+      "expected_answer": "The LLM first writes a hypothetical answer to the question, which is embedded and used as the search key; because it looks like the real passage, its vector lands closer to the right chunk than the question's vector does.",
+      "expected_pages": [
+        155
+      ],
+      "type": "explain"
+    },
+    {
+      "id": 22,
+      "question": "My Python pgvector query fails with 'operator does not exist: vector <=> double precision[]'. What's causing it?",
+      "expected_answer": "A plain Python list was passed as the query vector, so Postgres received a float array; convert it with np.array(q) (with register_vector) so it is sent as a real vector.",
+      "expected_pages": [
+        147
+      ],
+      "type": "exact_term"
+    },
+    {
+      "id": 23,
+      "question": "Which React hook in the Vercel AI SDK handles chat state and streaming for me?",
+      "expected_answer": "The useChat() hook manages the chat state and reads the streamed response for you.",
+      "expected_pages": [
+        79,
+        161,
+        164
+      ],
+      "type": "fact"
+    },
+    {
+      "id": 24,
+      "question": "What three kinds of things can an MCP server expose to a client?",
+      "expected_answer": "Tools (actions the model can call), resources (read-only data/files) and prompts (reusable templates).",
+      "expected_pages": [
+        175,
+        240
+      ],
+      "type": "fact"
+    },
+    {
+      "id": 25,
+      "question": "When should I build a plain workflow instead of an agent?",
+      "expected_answer": "Use a workflow when the steps are fixed and known in advance, since it is cheaper, faster, more predictable and easy to test; use an agent only when the path really varies per request.",
+      "expected_pages": [
+        172,
+        173
+      ],
+      "type": "explain"
+    },
+    {
+      "id": 26,
+      "question": "Why should an LLM judge give a pass/fail score rather than a rating from 1 to 10?",
+      "expected_answer": "A binary 0/1 score is much more consistent; on a 1-10 scale the same answer may get a 6 one day and an 8 the next.",
+      "expected_pages": [
+        182,
+        185
+      ],
+      "type": "explain"
+    },
+    {
+      "id": 27,
+      "question": "Why does the book say to report p50 and p95 latency instead of the average?",
+      "expected_answer": "Averages hide slow requests: in the example the average was 1224 ms, which no real request took, while p50 was 920 ms and p95 was 3900 ms (the slowest 1 in 20 users).",
+      "expected_pages": [
+        180,
+        181
+      ],
+      "type": "explain"
+    },
+    {
+      "id": 28,
+      "question": "At 10,000 DocuMind questions a day, what's the monthly cost on the small model versus the big model?",
+      "expected_answer": "About $189 a month on the small model versus about $3,150 on the big model, roughly 17 times more.",
+      "expected_pages": [
+        188,
+        198,
+        238
+      ],
+      "type": "fact"
+    },
+    {
+      "id": 29,
+      "question": "What similarity threshold is suggested for a semantic cache, and what's the risk if it's too low?",
+      "expected_answer": "Reuse an answer when cosine similarity is above a high threshold like 0.95; too low a threshold returns wrong answers for similar-looking questions such as 'cancel my Monday appointment' vs 'cancel my Tuesday appointment'.",
+      "expected_pages": [
+        189,
+        242,
+        243
+      ],
+      "type": "fact"
+    },
+    {
+      "id": 30,
+      "question": "Could we just fine-tune the model on our company documents so it knows our policies?",
+      "expected_answer": "That is the wrong tool: fine-tuning doesn't reliably store facts, can't cite sources and goes stale when documents change; knowledge problems are RAG problems (RAG is for knowledge, fine-tuning is for behaviour).",
+      "expected_pages": [
+        202,
+        237
+      ],
+      "type": "explain"
+    },
+    {
+      "id": 31,
+      "question": "Which port does Ollama serve its OpenAI-compatible API on?",
+      "expected_answer": "Port 11434, at http://localhost:11434/v1, so you can set LLM_BASE_URL to that URL and reuse the same code.",
+      "expected_pages": [
+        72,
+        204,
+        205
+      ],
+      "type": "exact_term"
+    },
+    {
+      "id": 32,
+      "question": "Why does the Medora agent check emergency keywords with a plain rule before the LLM is ever called?",
+      "expected_answer": "For a life-critical case you want something instant, free, always available and 100% predictable; if a keyword matches, the agent loop never starts and the user is told to call 112 or go to the nearest hospital.",
+      "expected_pages": [
+        221
+      ],
+      "type": "explain"
+    },
+    {
+      "id": 33,
+      "question": "In the SQL assistant bonus project, what happens if the model generates DROP TABLE?",
+      "expected_answer": "Nothing: the app connects with a database role that only has SELECT permission, and the query validator rejects it before it runs.",
+      "expected_pages": [
+        227
+      ],
+      "type": "fact"
+    },
+    {
+      "id": 34,
+      "question": "How much memory does a 7-billion-parameter model need at 32-bit compared with 4-bit quantization?",
+      "expected_answer": "About 28 GB at 32-bit versus about 3.5 GB at 4-bit, which fits in a normal laptop's RAM.",
+      "expected_pages": [
+        241,
+        242,
+        253
+      ],
+      "type": "fact"
+    },
+    {
+      "id": 35,
+      "question": "Which learning resource do the notes say to watch first for LLM intuition?",
+      "expected_answer": "Andrej Karpathy's one-hour 'Intro to Large Language Models' talk on YouTube.",
+      "expected_pages": [
+        248,
+        250
+      ],
+      "type": "fact"
+    },
+    {
+      "id": 36,
+      "question": "How does a Mixture of Experts (MoE) model route tokens to different experts?",
+      "expected_answer": "Not in the document",
+      "expected_pages": [],
+      "type": "not_in_doc"
+    },
+    {
+      "id": 37,
+      "question": "What are the steps to deploy the DocuMind backend on a Kubernetes cluster?",
+      "expected_answer": "Not in the document",
+      "expected_pages": [],
+      "type": "not_in_doc"
+    },
+    {
+      "id": 38,
+      "question": "What is speculative decoding and how does it speed up LLM inference?",
+      "expected_answer": "Not in the document",
+      "expected_pages": [],
+      "type": "not_in_doc"
+    },
+    {
+      "id": 39,
+      "question": "How does Direct Preference Optimization (DPO) differ from RLHF?",
+      "expected_answer": "Not in the document",
+      "expected_pages": [],
+      "type": "not_in_doc"
+    },
+    {
+      "id": 40,
+      "question": "How do I use ROUGE or BLEU scores to evaluate generated summaries?",
+      "expected_answer": "Not in the document",
+      "expected_pages": [],
+      "type": "not_in_doc"
+    }
+  ]
+}

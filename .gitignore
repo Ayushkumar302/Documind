@@ -1,0 +1,23 @@
+# Python
+backend/venv/
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+backend/.env
+frontend/.env.local
+
+# Node / Next.js
+node_modules/
+.next/
+frontend/out/
+
+# Eval run details (full answers); results.md IS committed
+backend/eval/runs/
+
+# PDFs (may be private or copyrighted)
+*.pdf
+
+# Personal study notes: never pushed
+personal-notes/
