@@ -31,7 +31,11 @@ services:
         value: fixed
       # Security
       - key: REQUIRE_EMAIL_VERIFICATION
-        value: "true"
+        value: "false"
+      - key: ASK_LIMIT_PER_DAY
+        value: "30"
+      - key: UPLOAD_LIMIT_PER_DAY
+        value: "3"
       - key: RESEND_API_KEY # https://resend.com, free tier; sends the verification emails
         sync: false
       - key: EMAIL_FROM # an address on a domain you verified in Resend
